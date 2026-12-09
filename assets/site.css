@@ -52,7 +52,8 @@ p { text-wrap: pretty; }
 .hero__lead { margin: clamp(20px, 3svh, 32px) 0; max-width: 17em; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.32; font-weight: 500; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; } .hero__fee { margin-top: clamp(20px, 3svh, 32px); font: italic 600 clamp(28px, 2.4vw, 40px)/1.15 var(--font-display); }
 .hero__photo { position: relative; overflow: hidden; background: var(--color-mist); }
-.hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.06); transition: filter 900ms var(--ease); }
+.hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.06); }
+.hero__photo { cursor: crosshair; touch-action: pan-y; } .hero__photo .hero__color { filter: none; -webkit-mask: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 30%), var(--mask-solid) 55%, transparent 100%); mask: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 30%), var(--mask-solid) 55%, transparent 100%); }
 
 /* boxes: related things sit together, each sized by how much it matters */
 .block { padding: var(--section) var(--pad); } .block + .block { padding-top: 0; }
@@ -121,14 +122,13 @@ li.box.tall.w7 { justify-content: space-between; } li.box.tall.w7 h2 { font-size
 
 /* pointer only: the portrait takes colour, underlines draw, buttons lift */
 @media (hover: hover) and (pointer: fine) {
-  .hero:hover .hero__photo img, .who__photo:hover img { filter: none; }
+  .who__photo:hover img { filter: none; }
   .btn:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); transform: translateY(-2px); } .btn:active { transform: translateY(0) scale(.98); } .dark .btn:hover { background: var(--color-white); border-color: var(--color-white); color: var(--color-ink); }
   .top nav a:not(.btn), .foot__row a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 260ms var(--ease); } .top nav a:not(.btn):hover, .foot__row a:hover { background-size: 100% 1px; }
   a.box--pic:hover::after, .next a:hover::after { opacity: .8; } a.box--pic:hover b, .next a:hover span { transform: translateX(.08em); }
   .box--name:hover span { text-decoration-thickness: 2px; } .steps button:hover { background: var(--color-white); color: var(--color-ink); } .ask__tel:hover { color: var(--color-ink); }
   .pick label:hover { background: var(--color-mist); } .pick label:has(:checked):hover { background: var(--color-ink); }
 }
-@media (hover: none) { .hero__photo img { filter: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 
 @media (max-width: 1023px) {
