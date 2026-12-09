@@ -1,9 +1,3 @@
-// Three words: pointing at one (or tabbing to it) shows its photograph. A click opens its page.
-document.querySelectorAll('[data-moves]').forEach(box => {
-  const items = [...box.querySelectorAll('li')], pics = [...box.querySelectorAll('.moves__pics img')], notes = [...box.querySelectorAll('.moves__pics p')];
-  const show = i => [items, pics, notes].forEach(set => set.forEach((el, k) => el.classList.toggle('is-on', k === i)));
-  items.forEach((li, i) => { const a = li.querySelector('a'); a.addEventListener('pointerenter', () => show(i)); a.addEventListener('focus', () => show(i)); });
-});
 // Reviews: the buttons move one slide and wrap round; swiping works too.
 document.querySelectorAll('[data-slides]').forEach(box => {
   const track = box.querySelector('.track'), slides = [...track.children], count = box.querySelector('.steps span'); let at = 0;
