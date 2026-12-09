@@ -17,5 +17,6 @@ document.querySelectorAll('.top__menu a').forEach(a => a.addEventListener('click
 // The form opens the visitor's email app with the answers filled in.
 document.querySelectorAll('[data-mail]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); const body = [...new FormData(f)].map(([k, v]) => `${k}: ${v}`).join('\n');
+  const say = f.querySelector('.form__say'); if (say) say.textContent = 'Your email app should open with your answers filled in. Press send there. If nothing opened, call (818) 206-7282.';
   location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent('Request for a case review')}&body=${encodeURIComponent(body)}`;
 }));
